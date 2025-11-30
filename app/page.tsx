@@ -1,65 +1,32 @@
 import Image from "next/image";
+import Link from 'next/link';
+import {Navigation as NavigationBar} from './docs/page';
+import {Footer as FooterBar} from './docs/page';
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className = "text-xl pl-8 relative">
+      <h1 className = "text-5xl font-bold text-center p-8"> Perpetua</h1>
+      <Link href="https://github.com/samikh-git/perpetua" target="_blank" rel="noopener noreferrer" className="absolute top-8 right-8">
+        <Image src = "github-mark.svg" alt = "GitHub Mark" width = {20} height = {20} />
+      </Link>
+      <NavigationBar />
+      <p className = "text-justify pr-8 pt-4 text-black text-xl"> Welcome to Perpetua! This page will serve as the home page for the Perpetua project.
+      Perpetua is a tool for creating and managing your own RAG (Retrieval-Augmented Generation) system. It is a command-line tool that allows you to create a RAG system using your own data.
+      </p>
+
+      <p className = "text-left pr-8 pt-4 text-black text-xl"> Please check documentation for more information on how to use the tool.</p>
+      <div id = "Introduction" className = "text-left pr-8 pt-4 text-xl">
+        <p> There will be two primary sections to this page: </p>
+        <ul className = "list-disc ml-6"> 
+          <li> <b>Blog</b> - a section for the latest news and updates about the project </li>
+          <li> <b>Documentation</b> - full documentation for the project </li>
+        </ul>
+      </div>
+
+      <p className = "text-justify pr-8 pt-4 text-black text-xl"> If you have any question or feedback, please feel free to reach out to me on <Link href = "https://github.com/samikh-git/perpetua" target="_blank" rel="noopener noreferrer" className = "font-bold"> GitHub </Link> or
+      email me at <Link href = "mailto:samikh@gmail.com" className = "font-bold"> sami_houssaini@berkeley.edu </Link>.</p>
+      <FooterBar />
     </div>
   );
 }
